@@ -42,7 +42,7 @@ POLICIES = [
 <h2>Not health advice</h2>
 <p>Words such as “healthy” or “high-protein” often come from the original recipe. Nothing here is medical or dietary advice. Speak to a doctor or dietitian about your own needs.</p>
 <h2>Who owns what</h2>
-<p>Our own words and the photo of us belong to us, so please ask before reusing them. Recipes, names and brands credited to others belong to their owners. Their being listed here doesn’t mean they endorse this website. See <a href="copyright.html">copyright and credits</a>.</p>
+<p>Our own words and the photo on our welcome page belong to us, so please ask before reusing them. Recipes, names and brands credited to others belong to their owners. Their being listed here doesn’t mean they endorse this website. See <a href="copyright.html">copyright and credits</a>.</p>
 <h2>Links</h2>
 <p>We link to other websites but don’t control them, and we aren’t responsible for what they contain.</p>
 <h2>Our responsibility to you</h2>
@@ -93,7 +93,7 @@ POLICIES = [
 <h2>Recipes</h2>
 <p>We write short versions in our own words, and the credit under each title shows who shared the recipe. Please visit the original to support them.</p>
 <h2>Photos</h2>
-<p>Food photos show a similar dish. They come from Wikimedia Commons under open licences, or from public-domain collections. Every photographer and licence is on the <a href="credits.html">photo credits</a> page. The photo of Sinead and Ahmed may not be reused without permission.</p>
+<p>Food photos show a similar dish. They come from Wikimedia Commons under open licences, or from public-domain collections. Every photographer and licence is on the <a href="credits.html">photo credits</a> page. The photo on our welcome page may not be reused without permission.</p>
 <h2>Typeface and icons</h2>
 <p>The typeface is Libre Caslon Text, under the SIL Open Font License. Social media logos belong to their owners.</p>
 <h2>Is something here yours?</h2>

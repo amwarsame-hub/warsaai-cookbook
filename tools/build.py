@@ -8,7 +8,7 @@ from policies import POLICIES, UPDATED
 from social import ICONS, LINKS
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = NAME = "From Our Kitchen"
+SITE = NAME = "A&S Cookbook"
 read = lambda f: json.loads((ROOT / "data" / f).read_text(encoding="utf8"))
 RECIPES, CREDITS = read("recipes.json"), read("photo-credits.json")
 
@@ -128,7 +128,7 @@ def page(path, title, body, desc, here=""):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="head"><a class="name" href="{up}index.html">{NAME}</a>
+<header class="head"><a class="name" href="{up}index.html">{E(NAME)}</a>
 {link("index.html#contents", "Contents")}{link("a-z.html", "Index")}{link("saved.html", "Saved")}{search}</header>
 <main id="main">
 {body}
@@ -255,7 +255,7 @@ def main():
 
     for i, r in enumerate(book):
         recipe_page(i, r, book)
-    page("index.html", SITE, f"""<div class="welcome"><img src="assets/welcome.webp" width="1536" height="1024" fetchpriority="high" alt="Sinead and Ahmed smiling at each other, under the words Sinead &amp; Ahmed, From our Kitchen">
+    page("index.html", SITE, f"""<div class="welcome"><img src="assets/kitchen.webp" width="1536" height="1024" fetchpriority="high" alt="Ahmed smiling in a kitchen apron, arms folded, under the words Sinead &amp; Ahmed, From our Kitchen">
 <div><h1>Welcome</h1><p class="sub">From Our Kitchen to Yours</p><p>Real People. Real Food. Different Cultures. One Table.</p><div class="act"><a href="#contents">See the recipes</a><a href="a-z.html">Index</a></div></div></div>
 <section class="letter"><p class="lead">We’re Sinead &amp; Ahmed. No fancy chefs, no professional kitchens, just two ordinary people who love good food, home cooking and exploring flavours from around the world.</p>
 <div><p>We believe great food doesn’t need expensive ingredients or a big budget. Just a little creativity, a love of cooking and the curiosity to try something new.</p>

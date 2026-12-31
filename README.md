@@ -1,4 +1,4 @@
-# From Our Kitchen
+# A&S Cookbook
 
 359 recipes in 12 chapters, with an A to Z index by dish and ingredient. Live at https://cookbook.warsaai.com
 
