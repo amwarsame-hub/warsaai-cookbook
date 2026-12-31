@@ -237,10 +237,17 @@ def main():
 
     for i, r in enumerate(book):
         recipe_page(i, r, book)
-    page("index.html", SITE, f"""<div class="cover"><div><h1>{NAME}<span>{E(LINE)}</span></h1>
-<p>{len(book)} recipes worth cooking again, gathered from good cooks around the internet and sorted into {len(CHAPTERS)} chapters.</p></div>
-<figure><img src="assets/cover.webp" alt="Feta baked with cherry tomatoes and basil" fetchpriority="high"></figure></div>
-<section class="contents" id="contents"><h2>Contents</h2><div><ol>{contents}
+    page("index.html", SITE, f"""<div class="welcome"><img src="assets/welcome.webp" width="1536" height="1024" fetchpriority="high" alt="Sinead and Ahmed smiling at each other, under the words Sinead &amp; Ahmed, From our Kitchen">
+<div><h1>Welcome</h1><p class="sub">From Our Kitchen to Yours</p><p>Real People. Real Food. Different Cultures. One Table.</p><div class="act"><a href="#contents">See the recipes</a><a href="a-z.html">Index</a></div></div></div>
+<section class="letter"><p class="lead">We’re Sinead &amp; Ahmed. No fancy chefs, no professional kitchens, just two ordinary people who love good food, home cooking and exploring flavours from around the world.</p>
+<div><p>We believe great food doesn’t need expensive ingredients or a big budget. Just a little creativity, a love of cooking and the curiosity to try something new.</p>
+<p>From comforting home-cooked favourites to dishes inspired by different cultures and traditions, we share recipes that bring people together, celebrate diversity and make everyday meals something special.</p>
+<p>Our approach is simple: eat well, spend less, enjoy more, with health, balance and flavour always in mind.</p>
+<p>We’re home cooks, not professionals, so please check ingredients for allergens and adapt our recipes to suit your dietary needs.</p>
+<p><b>Different Roots. Shared Recipes. Endless Flavours.</b></p>
+<p>Made with love, inspired by the world, and shared from our kitchen to yours.</p>
+<p class="sign">Sinead &amp; Ahmed</p></div></section>
+<section class="contents" id="contents"><div><h2>Contents</h2><p class="soft">{len(book)} recipes in {len(CHAPTERS)} chapters</p></div><div><ol>{contents}
 <li><a href="a-z.html"><span class="ld">Index<b>A to Z</b></span><span>Every dish, and every main ingredient</span></a></li></ol></div></section>""",
          f"{len(book)} recipes in {len(CHAPTERS)} chapters, with a full A to Z index.")
     index_page(book)
@@ -249,7 +256,7 @@ def main():
          "Recipes saved in this browser.", "saved.html")
     used = sorted({r["photo"] for r in RECIPES})
     page("credits.html", "Photo credits", f"""<div class="plain"><h1>Photo credits</h1>
-<p>Photos come from Wikimedia Commons under open licences, or from public-domain recipe collections. All are cropped. The cover photo is by {credit("baked-feta-tomatoes-2")}.</p>
+<p>Photos come from Wikimedia Commons under open licences, or from public-domain recipe collections. All are cropped.</p>
 <ul class="credits">{"".join(f"<li>{E(CREDITS[n][0] or n)}: {credit(n)}</li>" for n in used)}</ul></div>""", "Photographers and licences.")
     page("404.html", "Page not found", '<div class="plain"><h1>That page isn’t in the book</h1><p>Try the <a href="/a-z.html">index</a> or the <a href="/index.html">contents</a>.</p></div>', "Page not found.")
     f = ROOT / "404.html"  # served at any depth, so its links must be absolute
