@@ -4,9 +4,11 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
+from policies import POLICIES, UPDATED
+from social import ICONS, LINKS
+
 ROOT = Path(__file__).resolve().parent.parent
-NAME, LINE = "Home Cooked", "The Sinead & Ahmed Collection"
-SITE = f"{NAME}: {LINE}"
+SITE = NAME = "From Our Kitchen"
 read = lambda f: json.loads((ROOT / "data" / f).read_text(encoding="utf8"))
 RECIPES, CREDITS = read("recipes.json"), read("photo-credits.json")
 
@@ -91,6 +93,17 @@ def slugs():
         r["slug"] = s if seen[s] == 1 else f"{s}-{seen[s]}"
 
 
+def social():
+    out = ""
+    for name, path in ICONS.items():
+        svg = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
+        url = LINKS[name]
+        out += f'<li><a href="{E(url)}" rel="noopener" aria-label="{name}">{svg}</a></li>' if url else (
+            f'<li><span role="img" aria-label="{name}, coming soon" title="{name}, coming soon">{svg}</span></li>')
+    soon = "" if all(LINKS.values()) else "<p>Coming soon</p>"
+    return f'<div class="social"><h2>Follow us</h2><ul>{out}</ul>{soon}</div>'
+
+
 def page(path, title, body, desc, here=""):
     up = "../" * path.count("/")
     link = lambda h, t: f'<a href="{up}{h}"{" aria-current=page" if h == here else ""}>{t}</a>'
@@ -98,6 +111,7 @@ def page(path, title, body, desc, here=""):
         f'<form action="{up}a-z.html" role="search"><input type="search" name="q" id="q" '
         f'placeholder="Dish or ingredient" aria-label="Search recipes"></form>')
     full = SITE if title == SITE else f"{title} | {NAME}"
+    policy_links = "".join(link(f"{k}.html", n) for k, n, *_ in POLICIES)
     out = f"""<!DOCTYPE html>
 <html lang="en-GB" data-root="{up}">
 <head>
@@ -106,6 +120,8 @@ def page(path, title, body, desc, here=""):
 <title>{E(full)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="{up}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="{up}assets/caslon.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
@@ -119,7 +135,9 @@ def page(path, title, body, desc, here=""):
 </main>
 <footer class="foot"><div><p>Methods are shortened from the original posts, and Fahrenheit is converted to Celsius. Check the original before cooking for anyone with an allergy. Parmesan and Worcestershire sauce are not strictly vegetarian unless the label says so.</p>
 <p>Food photos show a similar dish, not the original author’s own picture.</p></div>
-<nav aria-label="Footer"><a href="{up}index.html#contents">Contents</a><a href="{up}a-z.html">Index</a><a href="{up}credits.html">Photo credits</a><a href="https://www.warsaai.com">warsaai.com</a></nav></footer>
+<nav aria-label="Policies"><h2>About this site</h2>{policy_links}<a href="{up}credits.html">Photo credits</a></nav>
+{social()}
+<p class="promise">We do not collect any information from anyone who visits this website. <span>GitHub, which hosts the site, logs visitors’ IP addresses for its own security. We can’t see them.</span> <a href="{up}privacy.html">Read our privacy page</a></p></footer>
 <script src="{up}assets/book.js"></script>
 </body>
 </html>
@@ -203,7 +221,7 @@ def index_page(book):
         put(sortkey(name), f'<li class="sub">{E(name)}</li>' + "".join(rows))
     letters = "#ABCDEFGHIJKLMNOPQRSTUVWXYZ"
     label = lambda l: "0–9" if l == "#" else l
-    anchor = lambda l: "num" if l == "#" else l.lower()
+    anchor = lambda l: "letter-" + ("num" if l == "#" else l.lower())
     bar = "".join(f'<a href="#{anchor(l)}">{label(l)}</a>' if l in groups else f"<span>{l}</span>" for l in letters)
     secs = "".join(f'<section id="{anchor(l)}"><h2>{label(l)}</h2><ul>' + "".join(h for _, h in sorted(groups[l])) + "</ul></section>"
                    for l in letters if l in groups)
@@ -254,6 +272,8 @@ def main():
     page("saved.html", "Saved recipes", """<div class="plain"><h1>Saved recipes</h1>
 <p id="empty">Nothing saved yet. Open a recipe and choose Save recipe. Saved recipes stay in this browser only.</p><ul class="list" id="saved"></ul></div>""",
          "Recipes saved in this browser.", "saved.html")
+    for key, name, first, text in POLICIES:
+        page(f"{key}.html", name, f'<article class="plain policy"><h1>{name}</h1><p class="lead">{first}</p>{text}<p class="soft">Last updated {UPDATED}</p></article>', first, f"{key}.html")
     used = sorted({r["photo"] for r in RECIPES})
     page("credits.html", "Photo credits", f"""<div class="plain"><h1>Photo credits</h1>
 <p>Photos come from Wikimedia Commons under open licences, or from public-domain recipe collections. All are cropped.</p>

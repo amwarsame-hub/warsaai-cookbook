@@ -1,4 +1,4 @@
-# Home Cooked: The Sinead & Ahmed Collection
+# From Our Kitchen
 
 359 recipes in 12 chapters, with an A to Z index by dish and ingredient. Live at https://cookbook.warsaai.com
 
@@ -15,6 +15,10 @@ Don't edit the HTML files directly, because the next build replaces them.
 Recipe fields: `t` title, `c` chapter, `by` creator, `s` servings, `i` ingredients, `m` method, `n` note, `u` links to the original, `photo` file name in `food/`, `l` detail (0 link only, 1 ingredients only, 2 full recipe).
 
 To preview: `python -m http.server 8000`, then open http://localhost:8000
+
+## Social links and policies
+
+Add the Instagram, TikTok and Facebook addresses in `tools/social.py`. Policy wording is in `tools/policies.py`: it says the site collects nothing, so update it before adding analytics, forms, embeds or adverts.
 
 ## Credits
 

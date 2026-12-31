@@ -18,6 +18,10 @@
   };
   const data = () => fetch(`${root}data/search.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
+  // Search words go after a #, which browsers never send to the server
+  const box = $('q');
+  if (box) box.form.onsubmit = e => { e.preventDefault(); location.href = `${root}a-z.html#q=${encodeURIComponent(box.value.trim())}`; };
+
   // Recipe page
   const save = $('save');
   if (save) {
@@ -39,7 +43,7 @@
     let all;
     const run = async () => {
       const raw = find.value.trim();
-      history.replaceState(null, '', raw ? `?q=${encodeURIComponent(raw)}` : location.pathname + location.hash);
+      if (raw || location.hash.startsWith('#q=')) history.replaceState(null, '', raw ? `#q=${encodeURIComponent(raw)}` : location.pathname);
       if (!raw) { book.hidden = false; list.hidden = true; say.textContent = ''; return; }
       try { all ||= await data(); } catch { say.textContent = 'Search didn’t load. Please refresh the page.'; return; }
       if (find.value.trim() !== raw) return;
@@ -52,7 +56,8 @@
       say.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'recipe' : 'recipes'} found` : 'Nothing found. Try one ingredient, such as lentils.';
       list.replaceChildren(...hits.map(row));
     };
-    find.value = new URLSearchParams(location.search).get('q') || '';
+    const typed = () => { try { return location.hash.startsWith('#q=') ? decodeURIComponent(location.hash.slice(3)) : ''; } catch { return ''; } };
+    find.value = typed();
     find.oninput = run;
     find.form.onsubmit = e => e.preventDefault();
     if (find.value) run();
